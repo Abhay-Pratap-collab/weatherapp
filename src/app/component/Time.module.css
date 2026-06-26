@@ -1,0 +1,62 @@
+
+/*Time.module.css*/
+.clockContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px; /* Mobile par height thodi kam */
+  width: 100%;
+  background: #f4f4f4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 24px; /* Hard-coded % ki jagah px jyada stable hota hai cards me */
+  padding: 20px;
+}
+
+.clockContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  font-family: 'Patua One', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+/* Big Time text size adjustment */
+.timeDisplay {
+  font-family: 'Patua One', serif;
+  font-size: 60px; /* Mobile standard */
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.dateDisplay {
+  display: flex;
+  gap: 8px;
+  letter-spacing: 1px;
+  font-family: 'Patua One', serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 📱 Desktop & Large Screens (Min-width: 768px) */
+@media (min-width: 768px) {
+  .clockContainer {
+    height: 400px;
+  }
+  .title {
+    font-size: 30px;
+    letter-spacing: 3px;
+  }
+  .timeDisplay {
+    font-size: 100px; /* Desktop par bada size */
+    letter-spacing: 8px;
+  }
+  .dateDisplay {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
