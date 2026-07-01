@@ -6,6 +6,7 @@ import CurrentDetails from "../component/CurrentDetails"
 import { Grid } from "@mui/material"
 import FiveDayForecast from "../component/FiveDayForecast"
 import { useState } from "react"
+import Footer from "../component/Footer"
 import HourlyForecast from "../component/HourlyForecast";
 export default function Mainpage() {
     const [weatherInfo, setWeatherInfo] = useState({})
@@ -43,6 +44,7 @@ export default function Mainpage() {
             </Grid>
 
         </Grid>
+        <Footer/>
 
     </div>)
 }
