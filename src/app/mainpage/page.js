@@ -9,6 +9,7 @@ import { useState } from "react"
 import HourlyForecast from "../component/HourlyForecast";
 export default function Mainpage() {
     const [weatherInfo, setWeatherInfo] = useState({})
+    const [darkMode, setDarkMode] = useState(false);
 
 
     let updateInfo = (newinfo) => {
@@ -16,23 +17,28 @@ export default function Mainpage() {
         setWeatherInfo(newinfo)
     }
 
-    return (<div style={{ background: '#F5F5F5', padding: '20px' }}>
-        <Header updateInfo={updateInfo} />
+    return (<div style={{
+        background: darkMode ? "#121212" : "#F5F5F5",
+        // color: darkMode ? "#fff" : "#000",
+        minHeight: "100vh",
+        padding: "20px",
+    }}>
+        <Header updateInfo={updateInfo} darkMode={darkMode} setDarkMode={setDarkMode} />
         <Grid container spacing={2}>
             <Grid size={3}>
-                <Time />
+                <Time darkMode={darkMode} />
 
             </Grid>
             <Grid size={9}>
-                <CurrentDetails info={weatherInfo} />
+                <CurrentDetails info={weatherInfo} darkMode={darkMode} />
 
             </Grid>
             <Grid size={5}>
 
-                <FiveDayForecast daily={weatherInfo.dailyForecast} />
+                <FiveDayForecast daily={weatherInfo.dailyForecast} darkMode={darkMode} />
             </Grid>
             <Grid size={7}>
-                <HourlyForecast hourly={weatherInfo.hourlyForecast} />
+                <HourlyForecast hourly={weatherInfo.hourlyForecast} darkMode={darkMode} />
 
             </Grid>
 

@@ -40,9 +40,9 @@ const FigmaSwitch = styled(Switch)({
     },
 });
 
-export default function Header({ updateInfo }) {
+export default function Header({ updateInfo, darkMode, setDarkMode, }) {
 
-    const [darkMode, setDarkMode] = useState(false);
+
     let [city, setCity] = useState('')
     const [displayLocation, setDisplayLocation] = useState('Current location');
     let [error, setError] = useState(false)
@@ -162,7 +162,7 @@ export default function Header({ updateInfo }) {
 
                             <FigmaSwitch
                                 checked={darkMode}
-                                onChange={() => setDarkMode(!darkMode)}
+                                onChange={(e) => setDarkMode(e.target.checked)}
                             />
                         </div>
                         <div>
